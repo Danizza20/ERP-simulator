@@ -23,12 +23,12 @@ shootouts_df = pd.read_csv(shootouts_csv_path, parse_dates=["date"])
 # Set up Neo4j connection
 load_dotenv()
 
-uri = os.getenv("NEO4J_URI")
+uri = os.getenv("_URI")
 user = os.getenv("NEO4J_USERNAME")
 password = os.getenv("NEO4J_PASSWORD")
 
 try:
-    driver = neo4j.GraphDatabase.driver(uri, auth=(user, password))
+    driver = neo4j_.GraphDatabase.driver(uri, auth=(user, password))
     print("Connected to Neo4j instance successfully!")
 except Exception as e:
     print(f"Failed to connect to Neo4j: {e}")
