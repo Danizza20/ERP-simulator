@@ -1,5 +1,5 @@
 import pandas as pd
-import neo4j_
+import neo4j
 from dotenv import load_dotenv
 import os
 from tqdm import tqdm
@@ -24,11 +24,11 @@ shootouts_df = pd.read_csv(shootouts_csv_path, parse_dates=["date"])
 load_dotenv()
 
 uri = os.getenv("_URI")
-user = os.getenv("NEO4J_USERNAME")
-password = os.getenv("NEO4J_PASSWORD")
+user = os.getenv("_USERNAME")
+password = os.getenv("_PASSWORD")
 
 try:
-    driver = neo4j_.GraphDatabase.driver(uri, auth=(user, password))
+    driver = neo4j.GraphDatabase.driver(uri, auth=(user, password))
     print("Connected to Neo4j instance successfully!")
 except Exception as e:
     print(f"Failed to connect to Neo4j: {e}")
